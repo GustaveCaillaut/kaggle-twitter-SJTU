@@ -1,0 +1,14 @@
+timestamp,submission_file,model_description,cv_accuracy,test_accuracy,model_type,saved_model_path
+2026-05-16 12:54:49,logistic_regression_20000_features_and_char_wb.csv,Logistic Regression with 20000 word features + 50000 char_wb features,0.6679254396637363,0.662,sklearn,models\logistic_regression_20000_features_and_char_wb.joblib
+2026-05-16 15:02:26,outputs_transformer_meta\submission_transformer_meta.csv,"Transformer + metadata MLP
+        model_name=cardiffnlp/twitter-xlm-roberta-base
+        max_len=192
+        text=full_text as main text
+        text_pair=user.description + quoted_status text
+        metadata_dim=46
+        dropout=0.2
+        batch_size=16
+        epochs=3
+        lr_encoder=2e-05
+        lr_head=0.001
+        retrain_on_full_train=False",0.9008950856355968,,pytorch,outputs_transformer_meta\logged_transformer_meta.pt
