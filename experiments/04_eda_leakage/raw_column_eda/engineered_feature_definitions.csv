@@ -1,0 +1,455 @@
+feature,family,source_cols,comment
+has__in_reply_to_status_id_str,presence_all_columns,in_reply_to_status_id_str,presence/non-empty indicator for raw column
+has__in_reply_to_status_id,presence_all_columns,in_reply_to_status_id,presence/non-empty indicator for raw column
+has__created_at,presence_all_columns,created_at,presence/non-empty indicator for raw column
+has__in_reply_to_user_id_str,presence_all_columns,in_reply_to_user_id_str,presence/non-empty indicator for raw column
+has__source,presence_all_columns,source,presence/non-empty indicator for raw column
+has__quoted_status_id,presence_all_columns,quoted_status_id,presence/non-empty indicator for raw column
+has__retweet_count,presence_all_columns,retweet_count,presence/non-empty indicator for raw column
+has__retweeted,presence_all_columns,retweeted,presence/non-empty indicator for raw column
+has__geo,presence_all_columns,geo,presence/non-empty indicator for raw column
+has__filter_level,presence_all_columns,filter_level,presence/non-empty indicator for raw column
+has__in_reply_to_screen_name,presence_all_columns,in_reply_to_screen_name,presence/non-empty indicator for raw column
+has__is_quote_status,presence_all_columns,is_quote_status,presence/non-empty indicator for raw column
+has__id_str,presence_all_columns,id_str,presence/non-empty indicator for raw column
+has__in_reply_to_user_id,presence_all_columns,in_reply_to_user_id,presence/non-empty indicator for raw column
+has__favorite_count,presence_all_columns,favorite_count,presence/non-empty indicator for raw column
+has__text,presence_all_columns,text,presence/non-empty indicator for raw column
+has__place,presence_all_columns,place,presence/non-empty indicator for raw column
+has__lang,presence_all_columns,lang,presence/non-empty indicator for raw column
+has__quote_count,presence_all_columns,quote_count,presence/non-empty indicator for raw column
+has__favorited,presence_all_columns,favorited,presence/non-empty indicator for raw column
+has__coordinates,presence_all_columns,coordinates,presence/non-empty indicator for raw column
+has__truncated,presence_all_columns,truncated,presence/non-empty indicator for raw column
+has__timestamp_ms,presence_all_columns,timestamp_ms,presence/non-empty indicator for raw column
+has__reply_count,presence_all_columns,reply_count,presence/non-empty indicator for raw column
+has__quoted_status_id_str,presence_all_columns,quoted_status_id_str,presence/non-empty indicator for raw column
+has__contributors,presence_all_columns,contributors,presence/non-empty indicator for raw column
+has__challenge_id,presence_all_columns,challenge_id,presence/non-empty indicator for raw column
+has__extended_tweet,presence_all_columns,extended_tweet,presence/non-empty indicator for raw column
+has__display_text_range,presence_all_columns,display_text_range,presence/non-empty indicator for raw column
+has__possibly_sensitive,presence_all_columns,possibly_sensitive,presence/non-empty indicator for raw column
+has__extended_entities,presence_all_columns,extended_entities,presence/non-empty indicator for raw column
+has__withheld_in_countries,presence_all_columns,withheld_in_countries,presence/non-empty indicator for raw column
+has__quoted_status.extended_tweet.entities.urls,presence_all_columns,quoted_status.extended_tweet.entities.urls,presence/non-empty indicator for raw column
+has__quoted_status.extended_tweet.entities.hashtags,presence_all_columns,quoted_status.extended_tweet.entities.hashtags,presence/non-empty indicator for raw column
+has__quoted_status.extended_tweet.entities.user_mentions,presence_all_columns,quoted_status.extended_tweet.entities.user_mentions,presence/non-empty indicator for raw column
+has__quoted_status.extended_tweet.entities.symbols,presence_all_columns,quoted_status.extended_tweet.entities.symbols,presence/non-empty indicator for raw column
+has__quoted_status.extended_tweet.full_text,presence_all_columns,quoted_status.extended_tweet.full_text,presence/non-empty indicator for raw column
+has__quoted_status.extended_tweet.display_text_range,presence_all_columns,quoted_status.extended_tweet.display_text_range,presence/non-empty indicator for raw column
+has__quoted_status.in_reply_to_status_id_str,presence_all_columns,quoted_status.in_reply_to_status_id_str,presence/non-empty indicator for raw column
+has__quoted_status.in_reply_to_status_id,presence_all_columns,quoted_status.in_reply_to_status_id,presence/non-empty indicator for raw column
+has__quoted_status.created_at,presence_all_columns,quoted_status.created_at,presence/non-empty indicator for raw column
+has__quoted_status.in_reply_to_user_id_str,presence_all_columns,quoted_status.in_reply_to_user_id_str,presence/non-empty indicator for raw column
+has__quoted_status.source,presence_all_columns,quoted_status.source,presence/non-empty indicator for raw column
+has__quoted_status.retweet_count,presence_all_columns,quoted_status.retweet_count,presence/non-empty indicator for raw column
+has__quoted_status.retweeted,presence_all_columns,quoted_status.retweeted,presence/non-empty indicator for raw column
+has__quoted_status.geo,presence_all_columns,quoted_status.geo,presence/non-empty indicator for raw column
+has__quoted_status.filter_level,presence_all_columns,quoted_status.filter_level,presence/non-empty indicator for raw column
+has__quoted_status.in_reply_to_screen_name,presence_all_columns,quoted_status.in_reply_to_screen_name,presence/non-empty indicator for raw column
+has__quoted_status.is_quote_status,presence_all_columns,quoted_status.is_quote_status,presence/non-empty indicator for raw column
+has__quoted_status.id_str,presence_all_columns,quoted_status.id_str,presence/non-empty indicator for raw column
+has__quoted_status.in_reply_to_user_id,presence_all_columns,quoted_status.in_reply_to_user_id,presence/non-empty indicator for raw column
+has__quoted_status.favorite_count,presence_all_columns,quoted_status.favorite_count,presence/non-empty indicator for raw column
+has__quoted_status.id,presence_all_columns,quoted_status.id,presence/non-empty indicator for raw column
+has__quoted_status.text,presence_all_columns,quoted_status.text,presence/non-empty indicator for raw column
+has__quoted_status.place,presence_all_columns,quoted_status.place,presence/non-empty indicator for raw column
+has__quoted_status.lang,presence_all_columns,quoted_status.lang,presence/non-empty indicator for raw column
+has__quoted_status.quote_count,presence_all_columns,quoted_status.quote_count,presence/non-empty indicator for raw column
+has__quoted_status.favorited,presence_all_columns,quoted_status.favorited,presence/non-empty indicator for raw column
+has__quoted_status.coordinates,presence_all_columns,quoted_status.coordinates,presence/non-empty indicator for raw column
+has__quoted_status.truncated,presence_all_columns,quoted_status.truncated,presence/non-empty indicator for raw column
+has__quoted_status.reply_count,presence_all_columns,quoted_status.reply_count,presence/non-empty indicator for raw column
+has__quoted_status.entities.urls,presence_all_columns,quoted_status.entities.urls,presence/non-empty indicator for raw column
+has__quoted_status.entities.hashtags,presence_all_columns,quoted_status.entities.hashtags,presence/non-empty indicator for raw column
+has__quoted_status.entities.user_mentions,presence_all_columns,quoted_status.entities.user_mentions,presence/non-empty indicator for raw column
+has__quoted_status.entities.symbols,presence_all_columns,quoted_status.entities.symbols,presence/non-empty indicator for raw column
+has__quoted_status.contributors,presence_all_columns,quoted_status.contributors,presence/non-empty indicator for raw column
+has__quoted_status.user.utc_offset,presence_all_columns,quoted_status.user.utc_offset,presence/non-empty indicator for raw column
+has__quoted_status.user.friends_count,presence_all_columns,quoted_status.user.friends_count,presence/non-empty indicator for raw column
+has__quoted_status.user.profile_image_url_https,presence_all_columns,quoted_status.user.profile_image_url_https,presence/non-empty indicator for raw column
+has__quoted_status.user.listed_count,presence_all_columns,quoted_status.user.listed_count,presence/non-empty indicator for raw column
+has__quoted_status.user.profile_background_image_url,presence_all_columns,quoted_status.user.profile_background_image_url,presence/non-empty indicator for raw column
+has__quoted_status.user.default_profile_image,presence_all_columns,quoted_status.user.default_profile_image,presence/non-empty indicator for raw column
+has__quoted_status.user.favourites_count,presence_all_columns,quoted_status.user.favourites_count,presence/non-empty indicator for raw column
+has__quoted_status.user.description,presence_all_columns,quoted_status.user.description,presence/non-empty indicator for raw column
+has__quoted_status.user.created_at,presence_all_columns,quoted_status.user.created_at,presence/non-empty indicator for raw column
+has__quoted_status.user.is_translator,presence_all_columns,quoted_status.user.is_translator,presence/non-empty indicator for raw column
+has__quoted_status.user.profile_background_image_url_https,presence_all_columns,quoted_status.user.profile_background_image_url_https,presence/non-empty indicator for raw column
+has__quoted_status.user.protected,presence_all_columns,quoted_status.user.protected,presence/non-empty indicator for raw column
+has__quoted_status.user.screen_name,presence_all_columns,quoted_status.user.screen_name,presence/non-empty indicator for raw column
+has__quoted_status.user.id_str,presence_all_columns,quoted_status.user.id_str,presence/non-empty indicator for raw column
+has__quoted_status.user.profile_link_color,presence_all_columns,quoted_status.user.profile_link_color,presence/non-empty indicator for raw column
+has__quoted_status.user.translator_type,presence_all_columns,quoted_status.user.translator_type,presence/non-empty indicator for raw column
+has__quoted_status.user.id,presence_all_columns,quoted_status.user.id,presence/non-empty indicator for raw column
+has__quoted_status.user.geo_enabled,presence_all_columns,quoted_status.user.geo_enabled,presence/non-empty indicator for raw column
+has__quoted_status.user.profile_background_color,presence_all_columns,quoted_status.user.profile_background_color,presence/non-empty indicator for raw column
+has__quoted_status.user.lang,presence_all_columns,quoted_status.user.lang,presence/non-empty indicator for raw column
+has__quoted_status.user.profile_sidebar_border_color,presence_all_columns,quoted_status.user.profile_sidebar_border_color,presence/non-empty indicator for raw column
+has__quoted_status.user.profile_text_color,presence_all_columns,quoted_status.user.profile_text_color,presence/non-empty indicator for raw column
+has__quoted_status.user.verified,presence_all_columns,quoted_status.user.verified,presence/non-empty indicator for raw column
+has__quoted_status.user.profile_image_url,presence_all_columns,quoted_status.user.profile_image_url,presence/non-empty indicator for raw column
+has__quoted_status.user.time_zone,presence_all_columns,quoted_status.user.time_zone,presence/non-empty indicator for raw column
+has__quoted_status.user.url,presence_all_columns,quoted_status.user.url,presence/non-empty indicator for raw column
+has__quoted_status.user.contributors_enabled,presence_all_columns,quoted_status.user.contributors_enabled,presence/non-empty indicator for raw column
+has__quoted_status.user.profile_background_tile,presence_all_columns,quoted_status.user.profile_background_tile,presence/non-empty indicator for raw column
+has__quoted_status.user.profile_banner_url,presence_all_columns,quoted_status.user.profile_banner_url,presence/non-empty indicator for raw column
+has__quoted_status.user.statuses_count,presence_all_columns,quoted_status.user.statuses_count,presence/non-empty indicator for raw column
+has__quoted_status.user.follow_request_sent,presence_all_columns,quoted_status.user.follow_request_sent,presence/non-empty indicator for raw column
+has__quoted_status.user.followers_count,presence_all_columns,quoted_status.user.followers_count,presence/non-empty indicator for raw column
+has__quoted_status.user.profile_use_background_image,presence_all_columns,quoted_status.user.profile_use_background_image,presence/non-empty indicator for raw column
+has__quoted_status.user.default_profile,presence_all_columns,quoted_status.user.default_profile,presence/non-empty indicator for raw column
+has__quoted_status.user.following,presence_all_columns,quoted_status.user.following,presence/non-empty indicator for raw column
+has__quoted_status.user.name,presence_all_columns,quoted_status.user.name,presence/non-empty indicator for raw column
+has__quoted_status.user.location,presence_all_columns,quoted_status.user.location,presence/non-empty indicator for raw column
+has__quoted_status.user.profile_sidebar_fill_color,presence_all_columns,quoted_status.user.profile_sidebar_fill_color,presence/non-empty indicator for raw column
+has__quoted_status.user.notifications,presence_all_columns,quoted_status.user.notifications,presence/non-empty indicator for raw column
+has__quoted_status_permalink.expanded,presence_all_columns,quoted_status_permalink.expanded,presence/non-empty indicator for raw column
+has__quoted_status_permalink.display,presence_all_columns,quoted_status_permalink.display,presence/non-empty indicator for raw column
+has__quoted_status_permalink.url,presence_all_columns,quoted_status_permalink.url,presence/non-empty indicator for raw column
+has__entities.urls,presence_all_columns,entities.urls,presence/non-empty indicator for raw column
+has__entities.hashtags,presence_all_columns,entities.hashtags,presence/non-empty indicator for raw column
+has__entities.user_mentions,presence_all_columns,entities.user_mentions,presence/non-empty indicator for raw column
+has__entities.symbols,presence_all_columns,entities.symbols,presence/non-empty indicator for raw column
+has__user.utc_offset,presence_all_columns,user.utc_offset,presence/non-empty indicator for raw column
+has__user.profile_image_url_https,presence_all_columns,user.profile_image_url_https,presence/non-empty indicator for raw column
+has__user.listed_count,presence_all_columns,user.listed_count,presence/non-empty indicator for raw column
+has__user.profile_background_image_url,presence_all_columns,user.profile_background_image_url,presence/non-empty indicator for raw column
+has__user.default_profile_image,presence_all_columns,user.default_profile_image,presence/non-empty indicator for raw column
+has__user.favourites_count,presence_all_columns,user.favourites_count,presence/non-empty indicator for raw column
+has__user.description,presence_all_columns,user.description,presence/non-empty indicator for raw column
+has__user.created_at,presence_all_columns,user.created_at,presence/non-empty indicator for raw column
+has__user.is_translator,presence_all_columns,user.is_translator,presence/non-empty indicator for raw column
+has__user.profile_background_image_url_https,presence_all_columns,user.profile_background_image_url_https,presence/non-empty indicator for raw column
+has__user.protected,presence_all_columns,user.protected,presence/non-empty indicator for raw column
+has__user.profile_link_color,presence_all_columns,user.profile_link_color,presence/non-empty indicator for raw column
+has__user.translator_type,presence_all_columns,user.translator_type,presence/non-empty indicator for raw column
+has__user.geo_enabled,presence_all_columns,user.geo_enabled,presence/non-empty indicator for raw column
+has__user.profile_background_color,presence_all_columns,user.profile_background_color,presence/non-empty indicator for raw column
+has__user.lang,presence_all_columns,user.lang,presence/non-empty indicator for raw column
+has__user.profile_sidebar_border_color,presence_all_columns,user.profile_sidebar_border_color,presence/non-empty indicator for raw column
+has__user.profile_text_color,presence_all_columns,user.profile_text_color,presence/non-empty indicator for raw column
+has__user.profile_image_url,presence_all_columns,user.profile_image_url,presence/non-empty indicator for raw column
+has__user.time_zone,presence_all_columns,user.time_zone,presence/non-empty indicator for raw column
+has__user.url,presence_all_columns,user.url,presence/non-empty indicator for raw column
+has__user.contributors_enabled,presence_all_columns,user.contributors_enabled,presence/non-empty indicator for raw column
+has__user.profile_background_tile,presence_all_columns,user.profile_background_tile,presence/non-empty indicator for raw column
+has__user.profile_banner_url,presence_all_columns,user.profile_banner_url,presence/non-empty indicator for raw column
+has__user.statuses_count,presence_all_columns,user.statuses_count,presence/non-empty indicator for raw column
+has__user.follow_request_sent,presence_all_columns,user.follow_request_sent,presence/non-empty indicator for raw column
+has__user.profile_use_background_image,presence_all_columns,user.profile_use_background_image,presence/non-empty indicator for raw column
+has__user.default_profile,presence_all_columns,user.default_profile,presence/non-empty indicator for raw column
+has__user.following,presence_all_columns,user.following,presence/non-empty indicator for raw column
+has__user.location,presence_all_columns,user.location,presence/non-empty indicator for raw column
+has__user.profile_sidebar_fill_color,presence_all_columns,user.profile_sidebar_fill_color,presence/non-empty indicator for raw column
+has__user.notifications,presence_all_columns,user.notifications,presence/non-empty indicator for raw column
+has__quoted_status,presence_all_columns,quoted_status,presence/non-empty indicator for raw column
+has__quoted_status_permalink,presence_all_columns,quoted_status_permalink,presence/non-empty indicator for raw column
+has__extended_tweet.entities.urls,presence_all_columns,extended_tweet.entities.urls,presence/non-empty indicator for raw column
+has__extended_tweet.entities.hashtags,presence_all_columns,extended_tweet.entities.hashtags,presence/non-empty indicator for raw column
+has__extended_tweet.entities.user_mentions,presence_all_columns,extended_tweet.entities.user_mentions,presence/non-empty indicator for raw column
+has__extended_tweet.entities.symbols,presence_all_columns,extended_tweet.entities.symbols,presence/non-empty indicator for raw column
+has__extended_tweet.full_text,presence_all_columns,extended_tweet.full_text,presence/non-empty indicator for raw column
+has__extended_tweet.display_text_range,presence_all_columns,extended_tweet.display_text_range,presence/non-empty indicator for raw column
+has__quoted_status.possibly_sensitive,presence_all_columns,quoted_status.possibly_sensitive,presence/non-empty indicator for raw column
+has__quoted_status.extended_entities.media,presence_all_columns,quoted_status.extended_entities.media,presence/non-empty indicator for raw column
+has__quoted_status.entities.media,presence_all_columns,quoted_status.entities.media,presence/non-empty indicator for raw column
+has__quoted_status.display_text_range,presence_all_columns,quoted_status.display_text_range,presence/non-empty indicator for raw column
+has__extended_tweet.extended_entities.media,presence_all_columns,extended_tweet.extended_entities.media,presence/non-empty indicator for raw column
+has__extended_tweet.entities.media,presence_all_columns,extended_tweet.entities.media,presence/non-empty indicator for raw column
+has__quoted_status.extended_tweet.extended_entities.media,presence_all_columns,quoted_status.extended_tweet.extended_entities.media,presence/non-empty indicator for raw column
+has__quoted_status.extended_tweet.entities.media,presence_all_columns,quoted_status.extended_tweet.entities.media,presence/non-empty indicator for raw column
+has__place.country_code,presence_all_columns,place.country_code,presence/non-empty indicator for raw column
+has__place.country,presence_all_columns,place.country,presence/non-empty indicator for raw column
+has__place.full_name,presence_all_columns,place.full_name,presence/non-empty indicator for raw column
+has__place.bounding_box.coordinates,presence_all_columns,place.bounding_box.coordinates,presence/non-empty indicator for raw column
+has__place.bounding_box.type,presence_all_columns,place.bounding_box.type,presence/non-empty indicator for raw column
+has__place.place_type,presence_all_columns,place.place_type,presence/non-empty indicator for raw column
+has__place.name,presence_all_columns,place.name,presence/non-empty indicator for raw column
+has__place.id,presence_all_columns,place.id,presence/non-empty indicator for raw column
+has__place.url,presence_all_columns,place.url,presence/non-empty indicator for raw column
+has__entities.media,presence_all_columns,entities.media,presence/non-empty indicator for raw column
+has__extended_entities.media,presence_all_columns,extended_entities.media,presence/non-empty indicator for raw column
+has__quoted_status.quoted_status_id,presence_all_columns,quoted_status.quoted_status_id,presence/non-empty indicator for raw column
+has__quoted_status.quoted_status_id_str,presence_all_columns,quoted_status.quoted_status_id_str,presence/non-empty indicator for raw column
+has__quoted_status.place.country_code,presence_all_columns,quoted_status.place.country_code,presence/non-empty indicator for raw column
+has__quoted_status.place.country,presence_all_columns,quoted_status.place.country,presence/non-empty indicator for raw column
+has__quoted_status.place.full_name,presence_all_columns,quoted_status.place.full_name,presence/non-empty indicator for raw column
+has__quoted_status.place.bounding_box.coordinates,presence_all_columns,quoted_status.place.bounding_box.coordinates,presence/non-empty indicator for raw column
+has__quoted_status.place.bounding_box.type,presence_all_columns,quoted_status.place.bounding_box.type,presence/non-empty indicator for raw column
+has__quoted_status.place.place_type,presence_all_columns,quoted_status.place.place_type,presence/non-empty indicator for raw column
+has__quoted_status.place.name,presence_all_columns,quoted_status.place.name,presence/non-empty indicator for raw column
+has__quoted_status.place.id,presence_all_columns,quoted_status.place.id,presence/non-empty indicator for raw column
+has__quoted_status.place.url,presence_all_columns,quoted_status.place.url,presence/non-empty indicator for raw column
+has__quoted_status.scopes.followers,presence_all_columns,quoted_status.scopes.followers,presence/non-empty indicator for raw column
+has__quoted_status.geo.coordinates,presence_all_columns,quoted_status.geo.coordinates,presence/non-empty indicator for raw column
+has__quoted_status.geo.type,presence_all_columns,quoted_status.geo.type,presence/non-empty indicator for raw column
+has__quoted_status.coordinates.coordinates,presence_all_columns,quoted_status.coordinates.coordinates,presence/non-empty indicator for raw column
+has__quoted_status.coordinates.type,presence_all_columns,quoted_status.coordinates.type,presence/non-empty indicator for raw column
+has__geo.coordinates,presence_all_columns,geo.coordinates,presence/non-empty indicator for raw column
+has__geo.type,presence_all_columns,geo.type,presence/non-empty indicator for raw column
+has__coordinates.coordinates,presence_all_columns,coordinates.coordinates,presence/non-empty indicator for raw column
+has__coordinates.type,presence_all_columns,coordinates.type,presence/non-empty indicator for raw column
+has__quoted_status.withheld_in_countries,presence_all_columns,quoted_status.withheld_in_countries,presence/non-empty indicator for raw column
+has__full_text,presence_all_columns,full_text,presence/non-empty indicator for raw column
+num__is_quote_status,numeric_raw,is_quote_status,raw numeric parsed value
+log1p__is_quote_status,numeric_log1p,is_quote_status,log1p of non-negative numeric value
+num__id_str,numeric_raw,id_str,raw numeric parsed value
+log1p__id_str,numeric_log1p,id_str,log1p of non-negative numeric value
+num__truncated,numeric_raw,truncated,raw numeric parsed value
+log1p__truncated,numeric_log1p,truncated,log1p of non-negative numeric value
+num__challenge_id,numeric_raw,challenge_id,raw numeric parsed value
+log1p__challenge_id,numeric_log1p,challenge_id,log1p of non-negative numeric value
+num__user.listed_count,numeric_raw,user.listed_count,raw numeric parsed value
+log1p__user.listed_count,numeric_log1p,user.listed_count,log1p of non-negative numeric value
+num__user.favourites_count,numeric_raw,user.favourites_count,raw numeric parsed value
+log1p__user.favourites_count,numeric_log1p,user.favourites_count,log1p of non-negative numeric value
+num__user.is_translator,numeric_raw,user.is_translator,raw numeric parsed value
+log1p__user.is_translator,numeric_log1p,user.is_translator,log1p of non-negative numeric value
+num__user.geo_enabled,numeric_raw,user.geo_enabled,raw numeric parsed value
+log1p__user.geo_enabled,numeric_log1p,user.geo_enabled,log1p of non-negative numeric value
+num__user.profile_text_color,numeric_raw,user.profile_text_color,raw numeric parsed value
+log1p__user.profile_text_color,numeric_log1p,user.profile_text_color,log1p of non-negative numeric value
+num__user.profile_background_tile,numeric_raw,user.profile_background_tile,raw numeric parsed value
+log1p__user.profile_background_tile,numeric_log1p,user.profile_background_tile,log1p of non-negative numeric value
+num__user.statuses_count,numeric_raw,user.statuses_count,raw numeric parsed value
+log1p__user.statuses_count,numeric_log1p,user.statuses_count,log1p of non-negative numeric value
+num__user.profile_use_background_image,numeric_raw,user.profile_use_background_image,raw numeric parsed value
+log1p__user.profile_use_background_image,numeric_log1p,user.profile_use_background_image,log1p of non-negative numeric value
+num__user.default_profile,numeric_raw,user.default_profile,raw numeric parsed value
+log1p__user.default_profile,numeric_log1p,user.default_profile,log1p of non-negative numeric value
+bool__is_quote_status,bool_raw,is_quote_status,boolean-like feature
+bool__truncated,bool_raw,truncated,boolean-like feature
+bool__user.is_translator,bool_raw,user.is_translator,boolean-like feature
+bool__user.geo_enabled,bool_raw,user.geo_enabled,boolean-like feature
+bool__user.profile_background_tile,bool_raw,user.profile_background_tile,boolean-like feature
+bool__user.profile_use_background_image,bool_raw,user.profile_use_background_image,boolean-like feature
+bool__user.default_profile,bool_raw,user.default_profile,boolean-like feature
+count_items__display_text_range,collection_counts,display_text_range,heuristic item count for list/json-like column
+count_items__withheld_in_countries,collection_counts,withheld_in_countries,heuristic item count for list/json-like column
+count_items__quoted_status.extended_tweet.entities.urls,collection_counts,quoted_status.extended_tweet.entities.urls,heuristic item count for list/json-like column
+count_items__quoted_status.extended_tweet.entities.hashtags,collection_counts,quoted_status.extended_tweet.entities.hashtags,heuristic item count for list/json-like column
+count_items__quoted_status.extended_tweet.entities.user_mentions,collection_counts,quoted_status.extended_tweet.entities.user_mentions,heuristic item count for list/json-like column
+count_items__quoted_status.extended_tweet.entities.symbols,collection_counts,quoted_status.extended_tweet.entities.symbols,heuristic item count for list/json-like column
+count_items__quoted_status.extended_tweet.display_text_range,collection_counts,quoted_status.extended_tweet.display_text_range,heuristic item count for list/json-like column
+count_items__quoted_status.entities.urls,collection_counts,quoted_status.entities.urls,heuristic item count for list/json-like column
+count_items__quoted_status.entities.hashtags,collection_counts,quoted_status.entities.hashtags,heuristic item count for list/json-like column
+count_items__quoted_status.entities.user_mentions,collection_counts,quoted_status.entities.user_mentions,heuristic item count for list/json-like column
+count_items__quoted_status.entities.symbols,collection_counts,quoted_status.entities.symbols,heuristic item count for list/json-like column
+count_items__entities.urls,collection_counts,entities.urls,heuristic item count for list/json-like column
+count_items__entities.hashtags,collection_counts,entities.hashtags,heuristic item count for list/json-like column
+count_items__entities.user_mentions,collection_counts,entities.user_mentions,heuristic item count for list/json-like column
+count_items__entities.symbols,collection_counts,entities.symbols,heuristic item count for list/json-like column
+count_items__extended_tweet.entities.urls,collection_counts,extended_tweet.entities.urls,heuristic item count for list/json-like column
+count_items__extended_tweet.entities.hashtags,collection_counts,extended_tweet.entities.hashtags,heuristic item count for list/json-like column
+count_items__extended_tweet.entities.user_mentions,collection_counts,extended_tweet.entities.user_mentions,heuristic item count for list/json-like column
+count_items__extended_tweet.entities.symbols,collection_counts,extended_tweet.entities.symbols,heuristic item count for list/json-like column
+count_items__extended_tweet.display_text_range,collection_counts,extended_tweet.display_text_range,heuristic item count for list/json-like column
+count_items__quoted_status.extended_entities.media,collection_counts,quoted_status.extended_entities.media,heuristic item count for list/json-like column
+count_items__quoted_status.entities.media,collection_counts,quoted_status.entities.media,heuristic item count for list/json-like column
+count_items__quoted_status.display_text_range,collection_counts,quoted_status.display_text_range,heuristic item count for list/json-like column
+count_items__extended_tweet.extended_entities.media,collection_counts,extended_tweet.extended_entities.media,heuristic item count for list/json-like column
+count_items__extended_tweet.entities.media,collection_counts,extended_tweet.entities.media,heuristic item count for list/json-like column
+count_items__quoted_status.extended_tweet.extended_entities.media,collection_counts,quoted_status.extended_tweet.extended_entities.media,heuristic item count for list/json-like column
+count_items__quoted_status.extended_tweet.entities.media,collection_counts,quoted_status.extended_tweet.entities.media,heuristic item count for list/json-like column
+count_items__place.bounding_box.coordinates,collection_counts,place.bounding_box.coordinates,heuristic item count for list/json-like column
+count_items__entities.media,collection_counts,entities.media,heuristic item count for list/json-like column
+count_items__extended_entities.media,collection_counts,extended_entities.media,heuristic item count for list/json-like column
+count_items__quoted_status.place.bounding_box.coordinates,collection_counts,quoted_status.place.bounding_box.coordinates,heuristic item count for list/json-like column
+count_items__quoted_status.withheld_in_countries,collection_counts,quoted_status.withheld_in_countries,heuristic item count for list/json-like column
+source_client_freq_train,source,source,frequency encoding of parsed source client using train frequencies
+source_client_is__Twitter_for_iPhone,source_onehot,source,top source one-hot: Twitter for iPhone
+source_client_is__Twitter_Web_App,source_onehot,source,top source one-hot: Twitter Web App
+source_client_is__Twitter_for_Android,source_onehot,source,top source one-hot: Twitter for Android
+source_client_is__Twitter_for_iPad,source_onehot,source,top source one-hot: Twitter for iPad
+source_client_is__TweetDeck,source_onehot,source,top source one-hot: TweetDeck
+source_client_is__Hootsuite_Inc.,source_onehot,source,top source one-hot: Hootsuite Inc.
+source_client_is__dlvr.it,source_onehot,source,top source one-hot: dlvr.it
+source_client_is__IFTTT,source_onehot,source,top source one-hot: IFTTT
+source_client_is__WordPress.com,source_onehot,source,top source one-hot: WordPress.com
+source_client_is__Buffer,source_onehot,source,top source one-hot: Buffer
+source_client_is__Echobox,source_onehot,source,top source one-hot: Echobox
+source_client_is__MISSING,source_onehot,source,top source one-hot: MISSING
+source_client_is__AgoraPulse_Manager,source_onehot,source,top source one-hot: AgoraPulse Manager
+source_client_is__Twitter_Media_Studio,source_onehot,source,top source one-hot: Twitter Media Studio
+source_client_is__Paper.li,source_onehot,source,top source one-hot: Paper.li
+source_client_is__Twitter_for_Mac,source_onehot,source,top source one-hot: Twitter for Mac
+source_client_is__Tweetbot_for_i_S,source_onehot,source,top source one-hot: Tweetbot for iΟS
+source_client_is__Sprout_Social,source_onehot,source,top source one-hot: Sprout Social
+source_client_is__Zapier.com,source_onehot,source,top source one-hot: Zapier.com
+source_client_is__Nonli,source_onehot,source,top source one-hot: Nonli
+source_client_is__Sociallymap,source_onehot,source,top source one-hot: Sociallymap
+source_client_is__Swello,source_onehot,source,top source one-hot: Swello
+source_client_is__Blog2Social_APP,source_onehot,source,top source one-hot: Blog2Social APP
+source_client_is__The_Tweeted_Times,source_onehot,source,top source one-hot: The Tweeted Times
+source_client_is__Scoop.it,source_onehot,source,top source one-hot: Scoop.it
+source_client_is__Wildmoka,source_onehot,source,top source one-hot: Wildmoka
+source_client_is__Mashup_Web,source_onehot,source,top source one-hot: Mashup Web
+source_client_is__OverBlog_Kiwi,source_onehot,source,top source one-hot: OverBlog Kiwi
+source_client_is__LinkedIn,source_onehot,source,top source one-hot: LinkedIn
+source_client_is__Twitter_for_Advertisers_legacy_,source_onehot,source,top source one-hot: Twitter for Advertisers (legacy)
+source_client_is__PimpMySocial_Workshop,source_onehot,source,top source one-hot: PimpMySocial Workshop
+source_client_is__FS_Poster,source_onehot,source,top source one-hot: FS Poster
+source_client_is__Revive_Social_App,source_onehot,source,top source one-hot: Revive Social App
+source_client_is__Limber.app,source_onehot,source,top source one-hot: Limber.app
+source_client_is__HubSpot,source_onehot,source,top source one-hot: HubSpot
+source_client_is__Tweetbot_for_Mac,source_onehot,source,top source one-hot: Tweetbot for Mac
+source_client_is__La_Manche_Libre_New_App,source_onehot,source,top source one-hot: La Manche Libre New App
+source_client_is__Link_account_with_KUKU.io,source_onehot,source,top source one-hot: Link account with KUKU.io
+source_client_is__Instagram,source_onehot,source,top source one-hot: Instagram
+source_client_is__SociabbleApp,source_onehot,source,top source one-hot: SociabbleApp
+quoted_source_client_freq_train,quoted_source,quoted_status.source,frequency encoding of quoted source client
+quoted_source_client_is__MISSING,quoted_source_onehot,quoted_status.source,top quoted source one-hot: MISSING
+quoted_source_client_is__TweetDeck,quoted_source_onehot,quoted_status.source,top quoted source one-hot: TweetDeck
+quoted_source_client_is__Twitter_Web_App,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Twitter Web App
+quoted_source_client_is__Twitter_for_iPhone,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Twitter for iPhone
+quoted_source_client_is__Twitter_for_Android,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Twitter for Android
+quoted_source_client_is__Echobox,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Echobox
+quoted_source_client_is__Wildmoka,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Wildmoka
+quoted_source_client_is__Twitter_Media_Studio,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Twitter Media Studio
+quoted_source_client_is__Twitter_for_iPad,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Twitter for iPad
+quoted_source_client_is__SocialFlow,quoted_source_onehot,quoted_status.source,top quoted source one-hot: SocialFlow
+quoted_source_client_is__dlvr.it,quoted_source_onehot,quoted_status.source,top quoted source one-hot: dlvr.it
+quoted_source_client_is__Nonli,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Nonli
+quoted_source_client_is__Hootsuite_Inc.,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Hootsuite Inc.
+quoted_source_client_is__Buffer,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Buffer
+quoted_source_client_is__PimpMySocial_Workshop,quoted_source_onehot,quoted_status.source,top quoted source one-hot: PimpMySocial Workshop
+quoted_source_client_is__Zapier.com,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Zapier.com
+quoted_source_client_is__Application_morandiniblog,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Application @morandiniblog
+quoted_source_client_is__Twitter_for_Advertisers_legacy_,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Twitter for Advertisers (legacy)
+quoted_source_client_is__Alerte_Huit_lemonde,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Alerte_Huit_lemonde
+quoted_source_client_is__Twitter_Media_Studio_-_LiveCut,quoted_source_onehot,quoted_status.source,top quoted source one-hot: Twitter Media Studio - LiveCut
+main_full_text__len,text_stats,full_text,
+main_full_text__word_count,text_stats,full_text,
+main_full_text__url_count,text_stats,full_text,
+main_full_text__mention_count,text_stats,full_text,
+main_full_text__hashtag_count,text_stats,full_text,
+main_full_text__exclamation_count,text_stats,full_text,
+main_full_text__question_count,text_stats,full_text,
+main_full_text__uppercase_count,text_stats,full_text,
+main_full_text__uppercase_ratio,text_stats,full_text,
+main_full_text__digit_count,text_stats,full_text,
+main_full_text__emoji_like_count,text_stats,full_text,
+main_text__len,text_stats,text,
+main_text__word_count,text_stats,text,
+main_text__url_count,text_stats,text,
+main_text__mention_count,text_stats,text,
+main_text__hashtag_count,text_stats,text,
+main_text__exclamation_count,text_stats,text,
+main_text__question_count,text_stats,text,
+main_text__uppercase_count,text_stats,text,
+main_text__uppercase_ratio,text_stats,text,
+main_text__digit_count,text_stats,text,
+main_text__emoji_like_count,text_stats,text,
+extended_full_text__len,text_stats,extended_tweet.full_text,
+extended_full_text__word_count,text_stats,extended_tweet.full_text,
+extended_full_text__url_count,text_stats,extended_tweet.full_text,
+extended_full_text__mention_count,text_stats,extended_tweet.full_text,
+extended_full_text__hashtag_count,text_stats,extended_tweet.full_text,
+extended_full_text__exclamation_count,text_stats,extended_tweet.full_text,
+extended_full_text__question_count,text_stats,extended_tweet.full_text,
+extended_full_text__uppercase_count,text_stats,extended_tweet.full_text,
+extended_full_text__uppercase_ratio,text_stats,extended_tweet.full_text,
+extended_full_text__digit_count,text_stats,extended_tweet.full_text,
+extended_full_text__emoji_like_count,text_stats,extended_tweet.full_text,
+bio__len,text_stats,user.description,
+bio__word_count,text_stats,user.description,
+bio__url_count,text_stats,user.description,
+bio__mention_count,text_stats,user.description,
+bio__hashtag_count,text_stats,user.description,
+bio__exclamation_count,text_stats,user.description,
+bio__question_count,text_stats,user.description,
+bio__uppercase_count,text_stats,user.description,
+bio__uppercase_ratio,text_stats,user.description,
+bio__digit_count,text_stats,user.description,
+bio__emoji_like_count,text_stats,user.description,
+location__len,text_stats,user.location,
+location__word_count,text_stats,user.location,
+location__url_count,text_stats,user.location,
+location__mention_count,text_stats,user.location,
+location__hashtag_count,text_stats,user.location,
+location__exclamation_count,text_stats,user.location,
+location__question_count,text_stats,user.location,
+location__uppercase_count,text_stats,user.location,
+location__uppercase_ratio,text_stats,user.location,
+location__digit_count,text_stats,user.location,
+location__emoji_like_count,text_stats,user.location,
+quoted_text__len,text_stats,quoted_status.text,
+quoted_text__word_count,text_stats,quoted_status.text,
+quoted_text__url_count,text_stats,quoted_status.text,
+quoted_text__mention_count,text_stats,quoted_status.text,
+quoted_text__hashtag_count,text_stats,quoted_status.text,
+quoted_text__exclamation_count,text_stats,quoted_status.text,
+quoted_text__question_count,text_stats,quoted_status.text,
+quoted_text__uppercase_count,text_stats,quoted_status.text,
+quoted_text__uppercase_ratio,text_stats,quoted_status.text,
+quoted_text__digit_count,text_stats,quoted_status.text,
+quoted_text__emoji_like_count,text_stats,quoted_status.text,
+quoted_full_text__len,text_stats,quoted_status.extended_tweet.full_text,
+quoted_full_text__word_count,text_stats,quoted_status.extended_tweet.full_text,
+quoted_full_text__url_count,text_stats,quoted_status.extended_tweet.full_text,
+quoted_full_text__mention_count,text_stats,quoted_status.extended_tweet.full_text,
+quoted_full_text__hashtag_count,text_stats,quoted_status.extended_tweet.full_text,
+quoted_full_text__exclamation_count,text_stats,quoted_status.extended_tweet.full_text,
+quoted_full_text__question_count,text_stats,quoted_status.extended_tweet.full_text,
+quoted_full_text__uppercase_count,text_stats,quoted_status.extended_tweet.full_text,
+quoted_full_text__uppercase_ratio,text_stats,quoted_status.extended_tweet.full_text,
+quoted_full_text__digit_count,text_stats,quoted_status.extended_tweet.full_text,
+quoted_full_text__emoji_like_count,text_stats,quoted_status.extended_tweet.full_text,
+quoted_bio__len,text_stats,quoted_status.user.description,
+quoted_bio__word_count,text_stats,quoted_status.user.description,
+quoted_bio__url_count,text_stats,quoted_status.user.description,
+quoted_bio__mention_count,text_stats,quoted_status.user.description,
+quoted_bio__hashtag_count,text_stats,quoted_status.user.description,
+quoted_bio__exclamation_count,text_stats,quoted_status.user.description,
+quoted_bio__question_count,text_stats,quoted_status.user.description,
+quoted_bio__uppercase_count,text_stats,quoted_status.user.description,
+quoted_bio__uppercase_ratio,text_stats,quoted_status.user.description,
+quoted_bio__digit_count,text_stats,quoted_status.user.description,
+quoted_bio__emoji_like_count,text_stats,quoted_status.user.description,
+quoted_location__len,text_stats,quoted_status.user.location,
+quoted_location__word_count,text_stats,quoted_status.user.location,
+quoted_location__url_count,text_stats,quoted_status.user.location,
+quoted_location__mention_count,text_stats,quoted_status.user.location,
+quoted_location__hashtag_count,text_stats,quoted_status.user.location,
+quoted_location__exclamation_count,text_stats,quoted_status.user.location,
+quoted_location__question_count,text_stats,quoted_status.user.location,
+quoted_location__uppercase_count,text_stats,quoted_status.user.location,
+quoted_location__uppercase_ratio,text_stats,quoted_status.user.location,
+quoted_location__digit_count,text_stats,quoted_status.user.location,
+quoted_location__emoji_like_count,text_stats,quoted_status.user.location,
+date__created_at__hour,time,created_at,
+date__created_at__dayofweek,time,created_at,
+date__created_at__month,time,created_at,
+date__created_at__year,time,created_at,
+date__user.created_at__hour,time,user.created_at,
+date__user.created_at__dayofweek,time,user.created_at,
+date__user.created_at__month,time,user.created_at,
+date__user.created_at__year,time,user.created_at,
+date__quoted_status.created_at__hour,time,quoted_status.created_at,
+date__quoted_status.created_at__dayofweek,time,quoted_status.created_at,
+date__quoted_status.created_at__month,time,quoted_status.created_at,
+date__quoted_status.created_at__year,time,quoted_status.created_at,
+date__quoted_status.user.created_at__hour,time,quoted_status.user.created_at,
+date__quoted_status.user.created_at__dayofweek,time,quoted_status.user.created_at,
+date__quoted_status.user.created_at__month,time,quoted_status.user.created_at,
+date__quoted_status.user.created_at__year,time,quoted_status.user.created_at,
+derived__account_age_days,derived_user,created_at|user.created_at,
+derived__log1p_account_age_days,derived_user,created_at|user.created_at,
+derived__quoted_account_age_days,derived_quoted,quoted_status.created_at|quoted_status.user.created_at,
+derived__log1p_quoted_account_age_days,derived_quoted,quoted_status.created_at|quoted_status.user.created_at,
+ratio__user_favourites_per_status,derived_user,user.favourites_count|user.statuses_count,ratio feature
+log1p__ratio__user_favourites_per_status,derived_user,user.favourites_count|user.statuses_count,log1p ratio feature
+ratio__user_listed_per_status,derived_user,user.listed_count|user.statuses_count,ratio feature
+log1p__ratio__user_listed_per_status,derived_user,user.listed_count|user.statuses_count,log1p ratio feature
+ratio__user.statuses_count_per_account_day,derived_user,user.statuses_count|account_age_days,
+ratio__user.favourites_count_per_account_day,derived_user,user.favourites_count|account_age_days,
+ratio__user.listed_count_per_account_day,derived_user,user.listed_count|account_age_days,
+ratio__quoted_user_followers_per_friends,derived_quoted,quoted_status.user.followers_count|quoted_status.user.friends_count,ratio feature
+log1p__ratio__quoted_user_followers_per_friends,derived_quoted,quoted_status.user.followers_count|quoted_status.user.friends_count,log1p ratio feature
+ratio__quoted_user_listed_per_followers,derived_quoted,quoted_status.user.listed_count|quoted_status.user.followers_count,ratio feature
+log1p__ratio__quoted_user_listed_per_followers,derived_quoted,quoted_status.user.listed_count|quoted_status.user.followers_count,log1p ratio feature
+ratio__quoted_user_statuses_per_followers,derived_quoted,quoted_status.user.statuses_count|quoted_status.user.followers_count,ratio feature
+log1p__ratio__quoted_user_statuses_per_followers,derived_quoted,quoted_status.user.statuses_count|quoted_status.user.followers_count,log1p ratio feature
+ratio__quoted_favorite_per_retweet,derived_quoted,quoted_status.favorite_count|quoted_status.retweet_count,ratio feature
+log1p__ratio__quoted_favorite_per_retweet,derived_quoted,quoted_status.favorite_count|quoted_status.retweet_count,log1p ratio feature
