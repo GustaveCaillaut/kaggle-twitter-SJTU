@@ -1,0 +1,236 @@
+{
+  "runs": [
+    {
+      "run_id": "TAB_LR_v2_no_source",
+      "feature_mode": "v2_no_source",
+      "model_type": "logreg",
+      "seed": 42,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "C": 1.0,
+        "solver": "saga",
+        "max_iter": 5000,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "run_id": "TAB_LR_v3_safe",
+      "feature_mode": "v3_safe",
+      "model_type": "logreg",
+      "seed": 42,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "C": 1.0,
+        "solver": "saga",
+        "max_iter": 5000,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "run_id": "TAB_CB_v2_no_source_depth6",
+      "feature_mode": "v2_no_source",
+      "model_type": "catboost",
+      "seed": 42,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "iterations": 3000,
+        "depth": 6,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 4.0,
+        "random_strength": 1.0,
+        "early_stopping_rounds": 200,
+        "verbose": 100
+      }
+    },
+    {
+      "run_id": "TAB_CB_v2_full_depth6",
+      "feature_mode": "v2_full",
+      "model_type": "catboost",
+      "seed": 42,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "iterations": 3000,
+        "depth": 6,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 4.0,
+        "random_strength": 1.0,
+        "early_stopping_rounds": 200,
+        "verbose": 100
+      }
+    },
+    {
+      "run_id": "TAB_CB_v3_safe_depth4",
+      "feature_mode": "v3_safe",
+      "model_type": "catboost",
+      "seed": 42,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "iterations": 4000,
+        "depth": 4,
+        "learning_rate": 0.035,
+        "l2_leaf_reg": 5.0,
+        "random_strength": 1.0,
+        "early_stopping_rounds": 250,
+        "verbose": 100
+      }
+    },
+    {
+      "run_id": "TAB_CB_v3_safe_depth6",
+      "feature_mode": "v3_safe",
+      "model_type": "catboost",
+      "seed": 42,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "iterations": 4000,
+        "depth": 6,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 5.0,
+        "random_strength": 1.0,
+        "early_stopping_rounds": 250,
+        "verbose": 100
+      }
+    },
+    {
+      "run_id": "TAB_CB_v3_safe_depth8_reg",
+      "feature_mode": "v3_safe",
+      "model_type": "catboost",
+      "seed": 42,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "iterations": 4000,
+        "depth": 8,
+        "learning_rate": 0.025,
+        "l2_leaf_reg": 8.0,
+        "random_strength": 1.5,
+        "early_stopping_rounds": 250,
+        "verbose": 100
+      }
+    },
+    {
+      "run_id": "TAB_CB_v3_safe_no_source_depth6",
+      "feature_mode": "v3_safe_no_source",
+      "model_type": "catboost",
+      "seed": 42,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "iterations": 4000,
+        "depth": 6,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 5.0,
+        "random_strength": 1.0,
+        "early_stopping_rounds": 250,
+        "verbose": 100
+      }
+    },
+    {
+      "run_id": "TAB_CB_v3_aggressive_depth4",
+      "feature_mode": "v3_aggressive",
+      "model_type": "catboost",
+      "seed": 42,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "iterations": 4000,
+        "depth": 4,
+        "learning_rate": 0.035,
+        "l2_leaf_reg": 6.0,
+        "random_strength": 1.5,
+        "early_stopping_rounds": 250,
+        "verbose": 100
+      }
+    },
+    {
+      "run_id": "TAB_CB_v3_aggressive_depth6",
+      "feature_mode": "v3_aggressive",
+      "model_type": "catboost",
+      "seed": 42,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "iterations": 4000,
+        "depth": 6,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 8.0,
+        "random_strength": 2.0,
+        "early_stopping_rounds": 250,
+        "verbose": 100
+      }
+    },
+    {
+      "run_id": "TAB_CB_v3_safe_depth6_seed12",
+      "feature_mode": "v3_safe",
+      "model_type": "catboost",
+      "seed": 12,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "iterations": 4000,
+        "depth": 6,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 5.0,
+        "random_strength": 1.0,
+        "early_stopping_rounds": 250,
+        "verbose": 100
+      }
+    },
+    {
+      "run_id": "TAB_LGBM_v3_safe",
+      "feature_mode": "v3_safe",
+      "model_type": "lightgbm",
+      "seed": 42,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "n_estimators": 3000,
+        "learning_rate": 0.025,
+        "num_leaves": 31,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "reg_lambda": 2.0,
+        "reg_alpha": 0.0,
+        "early_stopping_rounds": 150,
+        "verbose": 100
+      }
+    },
+    {
+      "run_id": "TAB_LGBM_v3_aggressive",
+      "feature_mode": "v3_aggressive",
+      "model_type": "lightgbm",
+      "seed": 42,
+      "n_splits": 5,
+      "val_fraction": 0.15,
+      "use_oof_threshold": true,
+      "params": {
+        "n_estimators": 3000,
+        "learning_rate": 0.025,
+        "num_leaves": 31,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "reg_lambda": 3.0,
+        "reg_alpha": 0.0,
+        "early_stopping_rounds": 150,
+        "verbose": 100
+      }
+    }
+  ]
+}
