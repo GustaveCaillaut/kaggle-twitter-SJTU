@@ -1,0 +1,15 @@
+Validation accuracy: 0.8336775970393321
+
+Confusion matrix:
+[[10779  1623]
+ [ 2242  8594]]
+
+Classification report:
+              precision    recall  f1-score   support
+
+           0     0.8278    0.8691    0.8480     12402
+           1     0.8411    0.7931    0.8164     10836
+
+    accuracy                         0.8337     23238
+   macro avg     0.8345    0.8311    0.8322     23238
+weighted avg     0.8340    0.8337    0.8333     23238
