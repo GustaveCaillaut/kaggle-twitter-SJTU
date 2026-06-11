@@ -1008,7 +1008,11 @@ def train_one_fold(
             )
 
     # Recharger best.
-    ckpt = torch.load(best_ckpt, map_location=device)
+    # PyTorch >= 2.6 uses weights_only=True by default.
+    # Here the checkpoint is created by this same script a few lines above,
+    # and contains small numpy arrays in addition to tensors, so we explicitly
+    # allow the full trusted checkpoint load.
+    ckpt = torch.load(best_ckpt, map_location=device, weights_only=False)
     model.load_state_dict(ckpt["model"])
     model.to(device)
 
