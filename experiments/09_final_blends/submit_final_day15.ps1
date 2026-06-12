@@ -1,0 +1,58 @@
+# submit_final_day15.ps1
+# À lancer depuis la racine du projet après :
+#   python make_final_day15_blends.py --clean
+#
+# Dry-run :
+#   powershell -ExecutionPolicy Bypass -File .\submit_final_day15.ps1 -DryRun
+#
+# Submit réel :
+#   powershell -ExecutionPolicy Bypass -File .\submit_final_day15.ps1
+
+param(
+    [switch]$DryRun,
+    [string]$PlanPath = "final_day15/submission_plan.csv",
+    [int]$TopN = 15
+)
+
+$ErrorActionPreference = "Stop"
+
+if (-not (Test-Path $PlanPath)) {
+    throw "Plan introuvable : $PlanPath. Lance d'abord python make_final_day15_blends.py --clean"
+}
+
+$plan = Import-Csv $PlanPath | Sort-Object {[int]$_.order} | Select-Object -First $TopN
+
+Write-Host "Plan: $PlanPath"
+Write-Host "Submissions prévues: $($plan.Count)"
+Write-Host "DryRun: $DryRun"
+Write-Host ""
+
+foreach ($row in $plan) {
+    $order = "{0:D2}" -f [int]$row.order
+    $runName = $row.run_name
+    $dir = $row.run_dir
+    $sub = Join-Path $dir "submission.csv"
+    $details = "last15_${order}_${runName}"
+
+    if (-not (Test-Path $sub)) {
+        throw "submission.csv introuvable : $sub"
+    }
+
+    Write-Host "============================================================"
+    Write-Host "$order - $runName"
+    Write-Host "Folder:     $dir"
+    Write-Host "Submission: $sub"
+    Write-Host "Details:    $details"
+    Write-Host "============================================================"
+
+    if ($DryRun) {
+        Write-Host "[DRY RUN] kaggle_speit `"$dir`" `"$details`""
+    } else {
+        kaggle_speit "$dir" "$details"
+        Start-Sleep -Seconds 2
+    }
+
+    Write-Host ""
+}
+
+Write-Host "Terminé."
