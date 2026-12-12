@@ -1,0 +1,50 @@
+% Shared preamble for presentation_fr.tex and presentation_en.tex
+% (\documentclass and babel are set in each main file.)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\usetheme{metropolis}
+\metroset{block=fill, numbering=counter, progressbar=none}
+
+% metropolis palette
+\definecolor{mDarkTeal}{HTML}{23373B}
+\definecolor{mOrange}{HTML}{EB811B}
+\definecolor{mGreen}{HTML}{14B03D}
+\definecolor{mBlueBox}{HTML}{E8EEF7}
+\definecolor{mBlueEdge}{HTML}{23373B}
+\definecolor{mOrangeBox}{HTML}{FDEBD8}
+\definecolor{mCite}{HTML}{555555}
+
+% helpers
+\newcommand{\hl}[1]{\textcolor{mOrange}{#1}}
+\newcommand{\refnote}[1]{{\scriptsize\color{mCite}#1\par}}
+
+% figures directory is selected per language in the main file via \figdir
+\newcommand{\fig}[2][width=\linewidth]{\includegraphics[#1]{figures/\figdir/#2}}
+
+% TikZ styles for the diagrams
+\tikzset{
+  enc/.style={draw=mBlueEdge, fill=mBlueBox, rounded corners=2pt, align=center,
+              font=\tiny, minimum width=2.3cm, minimum height=0.75cm},
+  head/.style={draw=mOrange, fill=mOrangeBox, rounded corners=2pt, align=center,
+               font=\tiny\bfseries, minimum width=1.5cm, minimum height=0.75cm},
+  lbl/.style={font=\tiny, align=center},
+  arr/.style={-{Stealth[length=4pt]}, thick, mDarkTeal},
+  tw/.style={draw=mOrange, fill=mOrangeBox, rounded corners=4pt, font=\scriptsize,
+             minimum width=3.6cm, minimum height=0.65cm},
+  oarr/.style={-{Stealth[length=6pt]}, thick, mOrange},
+}
+
+\setbeamerfont{block title}{size=\normalsize}
+\setbeamercolor{title separator}{fg=black!40}
+\setbeamertemplate{itemize item}{\raisebox{0.05ex}{$\bullet$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.05ex}{$\bullet$}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}

@@ -1,0 +1,352 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
+\input{theme.tex}
+\newcommand{\figdir}{fr}
+
+\title{Influencer ou Observer ?}
+\subtitle{Prédire des rôles sociaux sur Twitter : exploration, le tournant user-level et le modèle final}
+\author{Laurent ZHU \quad Gustave Caillaut \quad Alexandre Le Droucpeet}
+\date{Score privé final : \hl{0.862} --- 1\textsuperscript{re} place}
+\institute{Compétition Kaggle (Deep Learning) · métrique : accuracy}
+
+\begin{document}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Problème et stratégie}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Objectif}
+        Prédire un rôle social binaire (\textbf{Influencer} vs \textbf{Observer})
+        à partir d'un tweet et des métadonnées du compte.
+      \end{block}
+      \begin{itemize}
+        \item Données hétérogènes : texte court, bio, source, compte, relations.
+        \item Plusieurs lignes peuvent appartenir au \hl{même utilisateur}.
+        \item Métrique : accuracy sur un test partiellement caché.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Notre stratégie}
+        \begin{enumerate}
+          \item Explorer très large : ML classique, tabulaire, texte, Transformers.
+          \item Détecter les fuites / quasi-identifiants.
+          \item Repenser la validation \emph{et} la prédiction au \hl{niveau utilisateur}.
+          \item Stabiliser par des blends de familles complémentaires.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Prétraitement, représentation et signal dominant}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \textbf{Texte} --- tweet complet, bio, contexte cité ; normalisation légère
+      (URLs, mentions, champs manquants).\par\medskip
+      \textbf{Représentations} --- TF-IDF + LogReg ; SVD dense de TF-IDF ;
+      Transformers (CamemBERT, XLM-R).\par\medskip
+      \textbf{Métadonnées} --- ancienneté, compteurs, ratios, flags de profil ;
+      comportement (reply/quote/URL/hashtags) ; \hl{client \& automation} ;
+      contexte graphe (utilisateur cité/répondu, domaine d'URL).\par\medskip
+      \refnote{TF-IDF/SVD : scikit-learn (Pedregosa 2011).}
+      \refnote{Transformers : BERT (Devlin 2019), RoBERTa (Liu 2019).}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \fig{metadata_signal}\par\smallskip
+      \centering\small
+      Le texte seul $\approx$0.66 ; les métadonnées séparent les classes
+      \hl{bien} mieux.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Phase exploratoire : beaucoup de modèles, un plateau}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \fig{exploration}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{itemize}
+        \item LogReg, TF-IDF, SVD, LightGBM, CatBoost, MLP.
+        \item Twitter-XLM-R, CamemBERT-base / large.
+        \item Pooling, longueur, dropout, freeze, LR séparés encodeur/tête.
+        \item $\sim$200 essais / soumissions.
+      \end{itemize}
+      \begin{alertblock}{Observation}
+        Les TF-IDF riches \emph{surapprennent} (local $\gg$ public) ; les meilleurs
+        blends tweet-level plafonnent à \hl{0.847}.
+      \end{alertblock}
+      \refnote{LightGBM : Ke 2017. CatBoost : Prokhorenkova 2018.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Architecture profonde (explorée tôt) : texte + métadonnées + freeze}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \resizebox{\linewidth}{!}{%
+      \begin{tikzpicture}
+        \fill[white] (-1.0,-1.45) rectangle (6.9,1.45);
+        \node[enc] (enc) at (1.6,0.75) {Encodeur\\CamemBERT / XLM-R\\(gelé 1\textsuperscript{ère} époque)};
+        \node[enc] (mlp) at (1.6,-0.75) {MLP métadonnées};
+        \node[lbl, anchor=east] (txt) at (0.0,0.75) {texte};
+        \node[lbl, anchor=east] (meta) at (0.0,-0.75) {207 méta-\\features};
+        \node[head] (cat) at (4.3,0) {concat\\+ tête};
+        \node[lbl, font=\tiny\bfseries] (role) at (6.4,0) {rôle};
+        \draw[arr] (txt) -- (enc);
+        \draw[arr] (meta) -- (mlp);
+        \draw[arr] (enc.east) -- (cat.north west);
+        \draw[arr] (mlp.east) -- (cat.south west);
+        \draw[arr] (cat) -- (role);
+      \end{tikzpicture}}
+
+      \vspace{0.9em}
+      \begin{block}{Pourquoi geler l'encodeur d'abord}
+        \footnotesize
+        Une tête initialisée aléatoirement rétro-propagerait de gros gradients dans
+        les poids pré-entraînés et les détruirait. On gèle l'encodeur 1 époque, puis
+        on fine-tune avec un \hl{petit LR encodeur ($5\times10^{-6}$)} et un
+        \hl{LR tête plus grand ($5\times10^{-4}$)}.
+      \end{block}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{itemize}
+        \item MLP métadonnées sur 207 features, fusionné au texte.
+        \item Pooling \textbf{CLS + mean}, longueur max 256.
+        \item Texte enrichi (\texttt{v2\_no\_source}) > tweet seul.
+      \end{itemize}
+      \begin{exampleblock}{Remarque}
+        Conçue dans cette phase d'exploration ; \emph{réentraînée ensuite} dans le
+        protocole user-level (slide 7).
+      \end{exampleblock}
+      \refnote{Fine-tuning discriminatif \& dégel progressif : ULMFiT (Howard \& Ruder 2018).
+        CamemBERT (Martin 2020) ; XLM-R (Conneau 2020) ; XLM-T (Barbieri 2022).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Le piège : valider par tweet alors que la cible est par compte}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \node[tw] (a) at (0,0) {tweet de l'utilisateur A};
+        \node[tw] (b) at (0,-1.2) {autre tweet de A};
+        \node[font=\scriptsize, text=mOrange, anchor=west] (tr) at (2.9,0) {train};
+        \node[font=\scriptsize, text=mOrange, anchor=west] (va) at (2.9,-1.2) {val};
+        \draw[oarr] (a) -- (tr);
+        \draw[oarr] (b) -- (va);
+        \node[font=\scriptsize] at (0,-1.9) {split aléatoire};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item Le modèle reconnaît des indices de profil / bio / source.
+        \item Les OOF aléatoires surestiment fortement la généralisation.
+        \item Les quasi-identifiants sont un signal dangereux.
+      \end{itemize}
+      \begin{exampleblock}{Décision méthodologique}
+        Passer à un \hl{GroupKFold par utilisateur} et à une prédiction lissée
+        par utilisateur.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Le tournant : passer au niveau utilisateur}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \fig{user_level}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Pipeline user-level}
+        \begin{enumerate}
+          \item \hl{\texttt{user\_key}} à partir des champs de profil.
+          \item Agrégats de features par utilisateur.
+          \item \hl{GroupKFold(\texttt{user\_key})}.
+          \item Pondérer chaque tweet par $1/\mathit{u\_ntweets}$.
+          \item Lisser les probabilités par utilisateur.
+          \item Calibrer le seuil sur l'OOF.
+        \end{enumerate}
+      \end{block}
+      \textbf{Effet} : \hl{0.847 $\rightarrow$ 0.858} (tabulaire + TF-IDF, calibré).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Réentraîner les Transformers au niveau utilisateur}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \fig{transformers_user_level}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{itemize}
+        \item Même architecture, désormais dans le protocole user-level.
+        \item \hl{Lissage} par utilisateur + $\sim$0.004 ; la calibration ajoute un peu.
+        \item Texte enrichi > tweet seul (colonne CAM).
+      \end{itemize}
+      \begin{alertblock}{Résultat}
+        \textbf{CAMU} (CamemBERT, user-level) = \hl{0.861} public --- notre
+        meilleur modèle seul.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Réglage des hyperparamètres \& sélection}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Recherche guidée par l'OOF groupé}
+        \begin{itemize}
+          \item Transformers : backbone, longueur 128--320, pooling, freeze 0/1/2,
+            \hl{LR encodeur/tête séparés}, dropout, tailles MLP/tête.
+          \item Tabulaire : profondeur, régularisation, itérations, jeux de features.
+          \item Texte : TF-IDF car./mots, SVD 100/200, stacking.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Ce qui a vraiment compté}
+        \begin{itemize}
+          \item Freeze + petit LR encodeur (protéger les poids pré-entraînés).
+          \item Groupement, pondération, lissage, calibration par utilisateur.
+          \item Poids de blend ronds, choisis par famille --- pas de micro-tuning.
+        \end{itemize}
+      \end{block}
+      \refnote{Tous les seuils / poids de blend sont choisis sur l'OOF.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Modèle final : un ensemble divers et complémentaire}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \fig{final_models}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \textbf{Rôle des composants}
+      \begin{itemize}
+        \item \hl{CAMU} : socle Transformer user-level.
+        \item \hl{C12} : CatBoost + texte classique.
+        \item \hl{C15} : MLP faible, mais erreurs \emph{différentes}.
+        \item \hl{TX11/TX26} : second regard Transformer, faible poids.
+      \end{itemize}
+      Les modèles se trompent sur des comptes différents $\Rightarrow$ moyenner aide.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Soumission finale : moyenne des blends les plus robustes}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \fig{final_weights}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{block}{Poids finaux}
+        \begin{tabular}{lr}
+          \toprule
+          Composant & Poids \\
+          \midrule
+          CAMU & 61.67\% \\
+          C12  & 20.00\% \\
+          C15  & 10.00\% \\
+          TX11 &  6.67\% \\
+          TX26 &  1.67\% \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      \begin{itemize}
+        \item Public : \hl{0.866}.
+        \item Privé (50\% cachés) : \hl{0.862} --- toujours \hl{1\textsuperscript{er}}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Prévenir le surapprentissage}
+  \vspace*{-1ex}
+  \begin{columns}[T]
+    \begin{column}{0.485\textwidth}
+      \begin{block}{Pendant l'entraînement}
+        \begin{itemize}
+          \item GroupKFold utilisateur ; OOF systématiques pour seuils \& blends.
+          \item Pondération $1/\mathit{u\_ntweets}$.
+          \item Dropout, weight decay, sélection par pli.
+          \item LR encodeur/tête séparés + freeze.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{block}{Pendant la sélection}
+        \begin{itemize}
+          \item Ne pas choisir l'unique meilleur pic public.
+          \item Préférer des structures cohérentes (CAMU + C12 + C15 + petit TX).
+          \item Garder un consensus de plusieurs blends à 0.866.
+          \item Traiter les écarts de 0.001 comme du bruit.
+        \end{itemize}
+      \end{block}
+      \begin{exampleblock}{Résultat}
+        Le privé baisse pour tout le monde, mais notre rang reste
+        \hl{1\textsuperscript{er}}.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Conclusion : du modèle au protocole}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \fig{conclusion_progression}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{enumerate}
+        \item L'exploration large a montré les limites du tweet-level.
+        \item Le passage user-level a corrigé validation et généralisation.
+        \item Les Transformers sont devenus forts une fois réentraînés dans ce cadre.
+        \item Le modèle final est un blend raisonné de familles complémentaires.
+      \end{enumerate}
+      \begin{block}{Message principal}
+        La performance vient moins d'un algorithme que de la bonne
+        \hl{unité statistique} : l'utilisateur.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\appendix
+{\metroset{numbering=none}
+\begin{frame}{Annexe : principaux hyperparamètres explorés}
+  \centering\scriptsize
+  \begin{tabularx}{\textwidth}{@{}p{0.2\textwidth}L@{}}
+    \toprule
+    Famille & Exemples \\
+    \midrule
+    Transformers & backbone ; longueur 128/192/256/320 ; pooling CLS/mean/CLS+mean ;
+      LR encodeur $2e{-}6$--$1e{-}5$, LR tête $2e{-}4$--$1e{-}3$ ; freeze 0/1/2 ;
+      dropout ; tailles métadonnées/tête ; pondération par utilisateur. \\
+    Tabulaire & LightGBM / CatBoost ; profondeur ; régularisation ; itérations ;
+      features safe/aggressive ; source/domaine/graphe. \\
+    Texte classique & TF-IDF caractères/mots ; bio ; texte riche ; SVD 100/200 ;
+      stack texte+méta. \\
+    Blends & poids entre CAMU, C12, C15, TX11, TX26 ; calibration OOF des seuils. \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+}
+
+\end{document}
